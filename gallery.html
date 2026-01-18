@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Unisex Salon</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="contact-info">
+            <span>📞 +91 6264485017</span>
+            <span>✉️ contact@unisexsalon.in</span>
+        </div>
+        <div class="cta-buttons">
+            <a href="#" class="btn-sm">WhatsApp</a>
+            <a href="#" class="btn-sm dark">Call Now</a>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">Unisex <span>Salon</span></div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="team.html">Our Team</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="#" class="book-now">Book Now</a>
+        </nav>
+    </header>
+
+    <section class="gallery-hero">
+        <h1>Our Gallery</h1>
+        <p>Explore our portfolio of stunning transformations and artistic creations</p>
+    </section>
+
+    <div class="filter-section">
+        <button class="filter-btn active" onclick="filterGallery('all')">All</button>
+        <button class="filter-btn" onclick="filterGallery('haircut')">Haircuts</button>
+        <button class="filter-btn" onclick="filterGallery('color')">Hair Coloring</button>
+        <button class="filter-btn" onclick="filterGallery('bridal')">Bridal Services</button>
+        <button class="filter-btn" onclick="filterGallery('beard')">Beard Styling</button>
+        <button class="filter-btn" onclick="filterGallery('facial')">Facial</button>
+        <button class="filter-btn" onclick="filterGallery('waxing')">Waxing</button>
+        <button class="filter-btn" onclick="filterGallery('interior')">Salon Interior</button>
+    </div>
+
+    <section class="gallery-grid">
+        
+        <div class="gallery-item haircut">
+            <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=800" alt="Men's Haircut">
+        </div>
+
+        <div class="gallery-item color">
+            <img src="https://images.unsplash.com/photo-1595180630663-908c691f6929?q=80&w=800" alt="Hair Color">
+        </div>
+
+        <div class="gallery-item bridal">
+            <img src="https://images.unsplash.com/photo-1596472537359-968597371d9d?q=80&w=800" alt="Bridal Makeup">
+        </div>
+
+        <div class="gallery-item beard">
+            <img src="https://images.unsplash.com/photo-1503951914875-befbb7470d03?q=80&w=800" alt="Beard Styling">
+        </div>
+
+        <div class="gallery-item facial">
+            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=800" alt="Facial">
+        </div>
+
+        <div class="gallery-item haircut">
+            <img src="https://images.unsplash.com/photo-1492106087820-71f171d0d488?q=80&w=800" alt="Women Haircut">
+        </div>
+
+        <div class="gallery-item interior">
+            <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?q=80&w=800" alt="Salon Interior">
+        </div>
+
+        <div class="gallery-item color">
+            <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?q=80&w=800" alt="Balayage">
+        </div>
+
+        <div class="gallery-item waxing">
+             <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800" alt="Skin Treatment">
+        </div>
+
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">Unisex <span>Salon</span></div>
+                <p>Premium grooming services for everyone. Where elegance meets excellence.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="team.html">Our Team</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p>📍 Shop No. 12, High Street, Bandra West, Mumbai, Maharashtra 400050</p>
+                <p>📞 +91 98765 43210</p>
+                <p>✉️ contact@unisexsalon.in</p>
+            </div>
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <p>🕒 Weekdays: 10:00 AM - 09:00 PM</p>
+                <p>🕒 Weekends: 11:00 AM - 08:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Unisex Salon. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function filterGallery(category) {
+            let items = document.querySelectorAll('.gallery-item');
+            let buttons = document.querySelectorAll('.filter-btn');
+
+            // Button Active State
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText.toLowerCase().includes(category) || (category === 'all' && btn.innerText === 'All')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Filter Logic
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'block';
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
